@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "build_dimension:item/build_teleporter_current"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "mod_id": "build_dimension",
+  "dir_name": "build_dimension",
+  "display_name": "Build Dimension",
+  "display_name_zh": "建筑维度",
+  "version": "1.0.3",
+  "license": "MIT",
+  "dependencies": {
+    "minecraft": "[1.21.1,1.22)",
+    "neoforge": "[21.1.244,)"
+  },
+  "jar": "build/libs/build_dimension-1.0.3.jar",
+  "summary": [
+    "超平坦建筑画布维度：y=-16 基岩、y=-15..-1 平滑石头、y=0 地表，可建到 y=271",
+    "两种群系按区块分：亮块（平滑砂岩）/ 暗块（平滑红砂岩），(0,0) 亮块、四邻必异色 —— 国际象棋棋盘",
+    "固定白天 6000、天光与雾色恒为晴天中午（主世界下雨/打雷也不影响）、无怪、无结构/矿物；床与重生锚可用，两个群系都不降水",
+    "建筑维度传送器（遥控器材质）：蓄力 1.6 s 使用，未绑定新建维度并绑定，在建筑维度使用则绑定当前维度",
+    "已绑定的传送器传送到绑定维度；人已在该维度时使用则回主世界重生点（床/锚优先，否则世界出生点）",
+    "传送器三态材质：未激活（无绑定）/ 已绑定 / 就在绑定维度里；隐藏式字幕「传送器：传送」「传送器：绑定」",
+    "每个维度一个 6 位 id（小写字母+数字，如 build_dimension:k3f9a2）；传送器 tooltip 第一行状态（未激活/已激活/当前维度）、第二行 ID；光效只在当前维度",
+    "动态多维度：build_dimension:xxxxxx（6 位 id），同种子同生成器但方块独立，写进 level.dat，重启仍在",
+    "1.0.3：清理未用代码与配置、收敛重复判断、修正旧文案；无行为变化（材质源图目录不进包）",
+    "工作台：8 铁锭 + 红石粉 + 2 红砖块 + 下界石英（III/IRI/BQB）；锻造台：模板传送器（不消耗）+ 基础传送器 ⇒ 复制 id，基础传送器（模板留空）⇒ 未激活；砂轮：传送器 ⇒ 未激活"
+  ],
+  "include": [
+    "build/libs/build_dimension-1.0.3.jar",
+    "docs_release/安装说明.md"
+  ],
+  "scan": {
+    "forbidden_in_text_files": [
+      "C:\\Users",
+      "1.21.1NeoForge21.1.244",
+      "MCW",
+      "TODO",
+      "test_offline",
+      "make_release",
+      "docs_release"
+    ],
+    "forbidden_in_jar_entries": [
+      "probes/",
+      "testconfig/",
+      "tools/"
+    ],
+    "note": "jar 里只应有 class / assets / data / META-INF/neoforge.mods.toml / build_dimension.mixins.json；文本扫描只针对随包文本文件。"
+  }
+}

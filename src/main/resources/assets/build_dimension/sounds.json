@@ -1,0 +1,20 @@
+{
+  "teleporter_teleport": {
+    "subtitle": "subtitles.build_dimension.teleporter_teleport",
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:entity.enderman.teleport"
+      }
+    ]
+  },
+  "teleporter_bind": {
+    "subtitle": "subtitles.build_dimension.teleporter_bind",
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:entity.experience_orb.pickup"
+      }
+    ]
+  }
+}

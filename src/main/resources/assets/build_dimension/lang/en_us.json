@@ -1,0 +1,15 @@
+{
+  "item.build_dimension.build_teleporter": "Build Dimension Teleporter",
+  "item.build_dimension.build_teleporter.state_inactive": "Inactive",
+  "item.build_dimension.build_teleporter.state_active": "Active",
+  "item.build_dimension.build_teleporter.state_here": "Current dimension",
+  "item.build_dimension.build_teleporter.id": "ID: %s",
+  "item.build_dimension.build_teleporter.bound_to": "Bound to %s",
+  "item.build_dimension.build_teleporter.missing": "Bound dimension no longer exists; binding cleared",
+  "item.build_dimension.build_teleporter.failed": "Failed to create the dimension; see the game log",
+  "item.build_dimension.build_teleporter.returned": "Returned to the Overworld respawn point",
+  "subtitles.build_dimension.teleporter_teleport": "Teleporter: Teleport",
+  "subtitles.build_dimension.teleporter_bind": "Teleporter: Bind",
+  "biome.build_dimension.bright": "Bright Block",
+  "biome.build_dimension.dark": "Dark Block"
+}

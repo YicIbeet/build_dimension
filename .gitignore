@@ -1,0 +1,12 @@
+build
+.gradle
+.gradle-home
+.gradle-user-home
+.tmp-compile
+__pycache__/
+dist/
+libs/
+run/
+runs/
+run-data/
+repo/

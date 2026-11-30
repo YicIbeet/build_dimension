@@ -1,0 +1,12 @@
+pluginManagement {
+    repositories {
+        mavenLocal()
+        gradlePluginPortal()
+        maven { url = 'https://maven.neoforged.net/releases' }
+    }
+}
+
+// No foojay resolver on purpose: this workspace builds offline and build.cmd pins
+// JAVA_HOME to temurin-21.
+
+rootProject.name = 'build_dimension'

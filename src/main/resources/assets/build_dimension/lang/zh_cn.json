@@ -1,0 +1,15 @@
+{
+  "item.build_dimension.build_teleporter": "建筑维度传送器",
+  "item.build_dimension.build_teleporter.state_inactive": "未激活",
+  "item.build_dimension.build_teleporter.state_active": "已激活",
+  "item.build_dimension.build_teleporter.state_here": "当前维度",
+  "item.build_dimension.build_teleporter.id": "ID：%s",
+  "item.build_dimension.build_teleporter.bound_to": "已绑定到 %s",
+  "item.build_dimension.build_teleporter.missing": "绑定的维度已不存在，绑定已清除",
+  "item.build_dimension.build_teleporter.failed": "建维度失败，详见游戏日志",
+  "item.build_dimension.build_teleporter.returned": "已返回主世界重生点",
+  "subtitles.build_dimension.teleporter_teleport": "传送器：传送",
+  "subtitles.build_dimension.teleporter_bind": "传送器：绑定",
+  "biome.build_dimension.bright": "亮块",
+  "biome.build_dimension.dark": "暗块"
+}
