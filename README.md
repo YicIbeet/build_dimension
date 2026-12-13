@@ -1,5 +1,17 @@
 # 建筑维度（build_dimension）
 
+同一模组支持多个 Minecraft 版本，**一个版本一条长期分支**：
+
+| 游戏版本 | 加载器 | 分支 | 状态 |
+|---|---|---|---|
+| 1.21.1 | NeoForge 21.1.x | `main`（本页） | ✅ 正式版 1.0.3 |
+| 1.18.2 | Forge 40.3.11 | [`1.18.2`](https://github.com/YicIbeet/build_dimension/tree/1.18.2) | 🚧 移植中，未发布 |
+
+- 下载走 [Releases](https://github.com/YicIbeet/build_dimension/releases)，**一个游戏版本一条 Release**。
+- 每条分支的根目录就是该版本的完整工程，各自带自己的 Gradle wrapper 与 JDK 要求。
+
+---
+
 **Minecraft 1.21.1 / NeoForge 21.1.x** 的超平坦建筑画布模组：一个遥控器形状的传送器，蓄力后给你开一个新维度
 （同参数、独立方块），地表按区块分成亮/暗两色棋盘。
 
