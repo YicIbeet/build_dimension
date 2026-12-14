@@ -4,7 +4,7 @@
 
 | 游戏版本 | 加载器 | 分支 | 状态 |
 |---|---|---|---|
-| 1.21.1 | NeoForge 21.1.x | [`main`](https://github.com/YicIbeet/build_dimension/tree/main) | ✅ 正式版 1.0.3 |
+| 1.21.1 | NeoForge 21.1.x | [`main`](https://github.com/YicIbeet/build_dimension/tree/main) | ✅ 正式版 1.0.4 |
 | 1.18.2 | Forge 40.3.11 | `1.18.2`（本页） | ✅ 正式版 1.0.4 |
 
 - 下载走 [Releases](https://github.com/YicIbeet/build_dimension/releases)，**一个游戏版本一条 Release**。
