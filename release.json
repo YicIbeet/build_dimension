@@ -3,14 +3,14 @@
   "dir_name": "build_dimension",
   "display_name": "Build Dimension",
   "display_name_zh": "建筑维度",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "license": "MIT",
   "package_suffix": "1.18.2",
   "dependencies": {
     "minecraft": "[1.18.2,1.19)",
     "forge": "[40.3.11,41)"
   },
-  "jar": "build/libs/build_dimension-1.0.3.jar",
+  "jar": "build/libs/build_dimension-1.0.4.jar",
   "summary": [
     "超平坦建筑画布维度：y=-16 基岩、y=-15..-1 平滑石头、y=0 地表，可建到 y=271",
     "两种群系按区块分：亮块（平滑砂岩）/ 暗块（平滑红砂岩），(0,0) 亮块、四邻必异色 —— 国际象棋棋盘",
@@ -21,11 +21,12 @@
     "每个维度一个 6 位 id（小写字母+数字，如 build_dimension:k3f9a2）；传送器 tooltip 第一行状态（未激活/已激活/当前维度）、第二行 ID；光效只在当前维度",
     "动态多维度：build_dimension:xxxxxx（6 位 id），同种子同生成器但方块独立，写进 level.dat，重启仍在",
     "工作台：5 铁锭 + 红石粉 + 2 红砖块 + 下界石英（III/IRI/BQB）；锻造台（1.18.2 两槽）：基础槽放任意传送器、附加槽放已绑定传送器 ⇒ 复制附加槽的 id（取走结果时补回附加槽传送器，净效果不消耗）；基础槽放已绑定传送器、附加槽留空 ⇒ 未激活；砂轮：传送器 ⇒ 未激活",
-    "1.18.2 / Forge 40.3.11 移植版：天气 mixin 把雨/雷锁为 0，客户端与服务端都要安装；无调试命令",
-    "1.18.2 移植线 1.0.3：清理未用代码与配置、收敛重复判断、修正旧文案；旧存档与新存档格式均实机验证"
+    "1.18.2 / Forge 40.3.11 移植版：天气 mixin 把雨/雷锁为 0，客户端与服务端都要安装",
+    "1.18.2 移植线 1.0.3：清理未用代码与配置、收敛重复判断、修正旧文案；旧存档与新存档格式均实机验证",
+    "1.0.4：恢复 /builddim new / list / goto；根命令要求命令权限 2（单人世界=作弊打开，专用服=OP 2 级及以上）；list 支持控制台；`goto <id>` 支持 Tab 补全；命令反馈中文化"
   ],
   "include": [
-    "build/libs/build_dimension-1.0.3.jar",
+    "build/libs/build_dimension-1.0.4.jar",
     "docs_release/安装说明.md"
   ],
   "scan": {

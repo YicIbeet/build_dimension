@@ -3,7 +3,7 @@
 """build_dimension 1.18.2 离线自检（不开游戏）。
 
 覆盖：版本三处一致、mods.toml / pack.mcmeta、维度类型、两个群系、语言与音效、
-天气 mixin、传送器物品、配方/进度、jar 内容、调试命令已移除。
+天气 mixin、传送器物品、配方/进度、jar 内容、命令（作弊/权限门）。
 
 用法：
     python -X utf8 tools/test_offline.py
@@ -233,16 +233,20 @@ def main() -> int:
     check("42 jar manifest 声明 MixinConfigs",
           "MixinConfigs" in build_gradle and "build_dimension.mixins.json" in build_gradle)
 
-    # ---------------------------------------------------------------- 调试命令已移除
+    # ---------------------------------------------------------------- 命令（作弊/权限门）
     command_dir = JAVA / "command"
-    source_all = "\n".join(path.read_text(encoding="utf-8", errors="replace")
-                           for path in JAVA.rglob("*.java"))
-    check("43 没有 BuildDimensionCommand 源文件", not (command_dir / "BuildDimensionCommand.java").exists())
-    check("44 源码里没有 /builddim 命令注册",
-          'literal("builddim")' not in source_all and "RegisterCommandsEvent" not in source_all)
+    command_path = command_dir / "BuildDimensionCommand.java"
+    command_src = read(command_path) if command_path.is_file() else ""
+    check("43 恢复 BuildDimensionCommand（new / list / goto + goto id 的 Tab 补全）",
+          command_path.is_file()
+          and all(token in command_src for token in (
+              'literal("builddim")', 'literal("new")', 'literal("list")', 'literal("goto")',
+              ".suggests(", "buildDimensions")))
+    check("44 /builddim 根命令有 hasPermission(2) 权限门",
+          ".requires(" in command_src and "hasPermission(2)" in command_src)
     main_java = read(JAVA / "BuildDimension.java")
-    check("45 主类不再注册命令监听器",
-          "onRegisterCommands" not in main_java and "RegisterCommandsEvent" not in main_java)
+    check("45 主类注册 RegisterCommandsEvent",
+          "RegisterCommandsEvent" in main_java and "onRegisterCommands" in main_java)
 
     # ---------------------------------------------------------------- 物品 / 配方
     item = read(JAVA / "item/BuildTeleporterItem.java")
@@ -286,8 +290,8 @@ def main() -> int:
                   and "org/ibeet/builddimension/mixin/ServerLevelWeatherMixin.class" in names)
             check("55 jar manifest 含 MixinConfigs",
                   "MixinConfigs: build_dimension.mixins.json" in manifest.replace("\r", ""))
-            check("56 jar 不含已删除的调试命令类",
-                  not any("BuildDimensionCommand" in name for name in names))
+            check("56 jar 含 BuildDimensionCommand 类",
+                  "org/ibeet/builddimension/command/BuildDimensionCommand.class" in names)
             check("57 jar 的 pack.mcmeta 是数据包 9 / 资源包 8",
                   jar_pack.get("pack_format") == 9
                   and jar_pack.get("forge:resource_pack_format") == 8)

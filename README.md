@@ -5,11 +5,11 @@
 | 游戏版本 | 加载器 | 分支 | 状态 |
 |---|---|---|---|
 | 1.21.1 | NeoForge 21.1.x | [`main`](https://github.com/YicIbeet/build_dimension/tree/main) | ✅ 正式版 1.0.3 |
-| 1.18.2 | Forge 40.3.11 | `1.18.2`（本页） | ✅ 正式版 1.0.3 |
+| 1.18.2 | Forge 40.3.11 | `1.18.2`（本页） | ✅ 正式版 1.0.4 |
 
 - 下载走 [Releases](https://github.com/YicIbeet/build_dimension/releases)，**一个游戏版本一条 Release**。
 - 每条分支的根目录就是该版本的完整工程，各自带自己的 Gradle wrapper 与 JDK 要求。
-- 本分支正式版：[`v1.0.3-1.18.2`](https://github.com/YicIbeet/build_dimension/releases/tag/v1.0.3-1.18.2)。
+- 本分支正式版：[`v1.0.4-1.18.2`](https://github.com/YicIbeet/build_dimension/releases/tag/v1.0.4-1.18.2)。
 
 ---
 
@@ -18,6 +18,7 @@
 
 - 安装说明：[docs_release/安装说明.md](docs_release/安装说明.md)
 - 状态：[docs/当前状态.md](docs/当前状态.md)
+- 下一版计划：[1.0.4-计划](docs/1.0.4-计划.md)
 
 ## 玩法
 
@@ -26,6 +27,13 @@
 3. 在建筑维度里，用**未绑定**的传送器蓄力 → 绑定当前维度；用**已绑定**的传送器 → 传送到绑定维度；
    已在该维度时使用则回到主世界重生点（睡过床回床边，没睡过回世界出生点）。
 4. 传送器按状态换材质：**未激活**（灰屏）/ **已激活**（青屏）/ **当前维度**（绿屏）；tooltip 第一行是状态、第二行是维度 id（如 `ID：k3f9a2`）；附魔光效只在「当前维度」出现。每个维度创建时分配 6 位 id（小写字母+数字），维度键就是 `build_dimension:<id>`。传送与绑定的隐藏式字幕是「传送器：传送 / 传送器：绑定」。
+
+## 命令（1.0.4）
+
+`/builddim new`、`/builddim list`、`/builddim goto <id>`；`goto` 不带 id 等同 `list`。
+`/builddim goto <id>` 的 `<id>` 支持 Tab 补全当前已有的建筑维度 id。
+根命令需要命令权限 2：单人世界 = 作弊打开，专用服 = OP 2 级及以上；控制台可用 `list`，`new` / `goto` 需要玩家。
+作弊关闭时命令不可用。
 
 ## 获得与改造传送器
 
@@ -73,6 +81,8 @@ Windows 用 `gradlew.bat build`。`build.cmd` 是作者本机的 Windows 辅助�
 `C:\Program Files\Java\jdk-17.0.4`），换机器时请用 wrapper 或改 `build.cmd` 里的 JDK 路径。
 
 ## 版本
+
+`1.0.4` —— 恢复 `/builddim new / list / goto`；单人世界需作弊打开、专用服 OP 2 级及以上；`list` 支持控制台；`goto <id>` 支持 Tab 补全；命令反馈中文化。已实机验收。
 
 `1.0.3` —— **Minecraft 1.18.2 / Forge 40.3.11 移植线首个正式版**：动态建筑维度、棋盘群系、蓄力传送器、
 三态材质与附魔光效、工作台 / 锻造台 / 砂轮改造、恒晴天气、床与重生锚；旧存档与新存档格式均实机验证。

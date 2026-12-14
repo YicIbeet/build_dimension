@@ -5,11 +5,13 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.GrindstoneEvent;
+import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.DistExecutor;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import org.ibeet.builddimension.client.ClientItemProperties;
+import org.ibeet.builddimension.command.BuildDimensionCommand;
 import org.ibeet.builddimension.item.TeleporterBinding;
 import org.ibeet.builddimension.registry.ModItems;
 import org.ibeet.builddimension.registry.ModRecipes;
@@ -37,11 +39,16 @@ public final class BuildDimension {
         ModRecipes.register(modBus);
 
         MinecraftForge.EVENT_BUS.addListener(BuildDimension::onGrindstonePlace);
+        MinecraftForge.EVENT_BUS.addListener(BuildDimension::onRegisterCommands);
 
         // 客户端类只在客户端加载：DistExecutor 保证服务端根本不解析 ClientItemProperties
         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientItemProperties.register(modBus));
 
         LOGGER.info("[build_dimension] v{} loaded", BuildMetadata.MOD_VERSION);
+    }
+
+    private static void onRegisterCommands(RegisterCommandsEvent event) {
+        BuildDimensionCommand.register(event.getDispatcher());
     }
 
     /**
