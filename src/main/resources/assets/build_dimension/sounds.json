@@ -1,0 +1,21 @@
+{
+  "teleporter_teleport": {
+    "subtitle": "subtitles.build_dimension.teleporter_teleport",
+    "sounds": [
+      {
+        "name": "minecraft:mob/endermen/portal"
+      },
+      {
+        "name": "minecraft:mob/endermen/portal2"
+      }
+    ]
+  },
+  "teleporter_bind": {
+    "subtitle": "subtitles.build_dimension.teleporter_bind",
+    "sounds": [
+      {
+        "name": "minecraft:random/orb"
+      }
+    ]
+  }
+}

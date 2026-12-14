@@ -1,0 +1,20 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "build_dimension:item/build_teleporter_inactive"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "build_dimension:state": 0.5
+      },
+      "model": "build_dimension:item/build_teleporter_bound"
+    },
+    {
+      "predicate": {
+        "build_dimension:state": 1.0
+      },
+      "model": "build_dimension:item/build_teleporter_current"
+    }
+  ]
+}

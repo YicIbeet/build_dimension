@@ -1,0 +1,20 @@
+# 本工程的构建产物与本地运行目录（子仓库自己的忽略规则）
+.gradle/
+.gradle-home/
+build/
+dist/
+run/
+runs/
+run-data/
+*.class
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+
+# IDE
+.idea/
+.vscode/
+*.iml
+.classpath
+.project
+.settings/
+bin/
