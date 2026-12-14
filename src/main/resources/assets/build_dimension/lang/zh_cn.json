@@ -11,5 +11,9 @@
   "subtitles.build_dimension.teleporter_teleport": "传送器：传送",
   "subtitles.build_dimension.teleporter_bind": "传送器：绑定",
   "biome.build_dimension.bright": "亮块",
-  "biome.build_dimension.dark": "暗块"
+  "biome.build_dimension.dark": "暗块",
+  "command.build_dimension.created": "已创建 %s",
+  "command.build_dimension.listed": "建筑维度（%s）：%s",
+  "command.build_dimension.missing": "没有这个建筑维度：%s",
+  "command.build_dimension.teleported": "已传送到 %s"
 }

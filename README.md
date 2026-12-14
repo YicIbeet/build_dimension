@@ -4,11 +4,12 @@
 
 | 游戏版本 | 加载器 | 分支 | 状态 |
 |---|---|---|---|
-| 1.21.1 | NeoForge 21.1.x | `main`（本页） | ✅ 正式版 1.0.3 |
+| 1.21.1 | NeoForge 21.1.x | `main`（本页） | ✅ 正式版 1.0.4 |
 | 1.18.2 | Forge 40.3.11 | [`1.18.2`](https://github.com/YicIbeet/build_dimension/tree/1.18.2) | ✅ 正式版 1.0.4 |
 
 - 下载走 [Releases](https://github.com/YicIbeet/build_dimension/releases)，**一个游戏版本一条 Release**。
 - 每条分支的根目录就是该版本的完整工程，各自带自己的 Gradle wrapper 与 JDK 要求。
+- 本分支正式版：[`v1.0.4`](https://github.com/YicIbeet/build_dimension/releases/tag/v1.0.4)。
 
 ---
 
@@ -16,8 +17,9 @@
 （同参数、独立方块），地表按区块分成亮/暗两色棋盘。
 
 - 需求：[docs/需求文档.md](docs/需求文档.md)
-- 计划：[docs/0.1.0-计划.md](docs/0.1.0-计划.md)
+- 计划：[docs/0.1.0-计划.md](docs/0.1.0-计划.md)、[docs/1.0.4-计划.md](docs/1.0.4-计划.md)
 - 状态：[docs/当前状态.md](docs/当前状态.md)
+- 介绍（对外文案）：[docs/模组介绍.md](docs/模组介绍.md)
 
 ## 玩法
 
@@ -26,6 +28,13 @@
 3. 在建筑维度里，用**未绑定**的传送器蓄力 → 绑定当前维度；用**已绑定**的传送器 → 回到绑定维度；
    已在该维度时使用则回到主世界重生点（睡过床回床边，没睡过回世界出生点）。
 4. 传送器按状态换材质：**未激活**（灰屏）/ **已激活**（青屏）/ **当前维度**（绿屏）；tooltip 第一行是状态、第二行是维度 id（如 `ID：k3f9a2`）；附魔光效只在「当前维度」出现。每个维度创建时分配 6 位 id（小写字母+数字），维度键就是 `build_dimension:<id>`。传送与绑定的隐藏式字幕是「传送器：传送 / 传送器：绑定」。
+
+## 命令（1.0.4）
+
+`/builddim new`、`/builddim list`、`/builddim goto <id>`；`goto` 不带 id 等同 `list`。
+`/builddim goto <id>` 的 `<id>` 支持 Tab 补全当前已有的建筑维度 id（本线也包含旧 `build_N`）。
+根命令需要命令权限 2：单人世界 = 作弊打开，专用服 = OP 2 级及以上；控制台可用 `list`，`new` / `goto` 需要玩家。
+作弊关闭时命令不可用。本线 `list` 也包含旧存档的 `build_N` 维度。
 
 ## 获得与改造传送器
 
@@ -58,7 +67,7 @@
 # 离线编译（需要 libs/ 里的 joined jar 与 mc 依赖；libs/ 不入库）
 build.cmd build --offline
 
-# 离线自检（53 项；没有 jar 时 jar 项自动跳过）
+# 离线自检（56 项；没有 jar 时 jar 项自动跳过）
 python -X utf8 tools\test_offline.py
 ```
 
@@ -69,6 +78,8 @@ python -X utf8 tools\test_offline.py
 > `GRADLE_USER_HOME` 即可（见工作区台账的环境说明）。
 
 ## 版本
+
+`1.0.4`（2026-12-14 实机通过并出正式版）—— 新增 `/builddim new / list / goto`；单人世界需作弊打开、专用服 OP 2 级及以上；`list` 支持控制台；`goto <id>` 支持 Tab 补全已有维度 id；命令反馈中文化。包 `dist/build_dimension-1.0.4.zip`，归档 `正式版模组/build_dimension-1.0.4/`。
 
 `1.0.3` —— 1.0.1 的清理版，**无行为变化**：删掉未用的 `idOf`、`ModWorldgen` 两个字段、`release.json` 的 `exclude`、失效的 `.gitattributes`；把「人在绑定维度」的三份判断收敛成 `BuildDimensions.isInBoundDimension`；简化生成器地表选择、去掉永远走不到的非棋盘 fallback（`bright_biome` 字段保留给旧存档）；修正「紫草方块 / build_1 / 同维度无效果 / purple grass」等旧文案。`材质/` 源图只留工程，不进 jar/zip。已实机通过（2026-11-04）并出正式版：`dist/build_dimension-1.0.3.zip`，归档 `正式版模组/build_dimension-1.0.3/`。
 `1.0.1` —— 锁定「恒晴中午」：主世界下雨/打雷时天光与雾色保持晴天中午（不压暗、不播雨声），床与重生锚可用；已实机通过。`1.0.0` 是首个正式版：动态建筑维度 + 棋盘群系 + 蓄力传送器 + 四态传送逻辑 + 三态材质/光效 + 6 位 id + 工作台/锻造/砂轮改造（`dist/build_dimension-1.0.0.zip`）。

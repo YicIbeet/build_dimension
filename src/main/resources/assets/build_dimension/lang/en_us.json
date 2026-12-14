@@ -11,5 +11,9 @@
   "subtitles.build_dimension.teleporter_teleport": "Teleporter: Teleport",
   "subtitles.build_dimension.teleporter_bind": "Teleporter: Bind",
   "biome.build_dimension.bright": "Bright Block",
-  "biome.build_dimension.dark": "Dark Block"
+  "biome.build_dimension.dark": "Dark Block",
+  "command.build_dimension.created": "Created %s",
+  "command.build_dimension.listed": "Build dimensions (%s): %s",
+  "command.build_dimension.missing": "No such build dimension: %s",
+  "command.build_dimension.teleported": "Teleported to %s"
 }

@@ -5,7 +5,7 @@ package org.ibeet.builddimension;
  */
 public final class BuildMetadata {
 
-    public static final String MOD_VERSION = "1.0.3";
+    public static final String MOD_VERSION = "1.0.4";
 
     private BuildMetadata() {
     }

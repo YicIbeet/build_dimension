@@ -11,7 +11,9 @@ import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.GrindstoneEvent;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import org.ibeet.builddimension.client.ClientItemProperties;
+import org.ibeet.builddimension.command.BuildDimensionCommand;
 import org.ibeet.builddimension.registry.ModDataComponents;
 import org.ibeet.builddimension.registry.ModItems;
 import org.ibeet.builddimension.registry.ModRecipes;
@@ -52,6 +54,7 @@ public final class BuildDimension {
 
         modBus.addListener(BuildDimension::addCreativeTabItems);
         NeoForge.EVENT_BUS.addListener(BuildDimension::onGrindstonePlace);
+        NeoForge.EVENT_BUS.addListener(BuildDimension::onRegisterCommands);
 
         if (FMLEnvironment.dist == Dist.CLIENT) {
             ClientItemProperties.register(modBus);
@@ -66,6 +69,10 @@ public final class BuildDimension {
             event.accept(new ItemStack(ModItems.BUILD_TELEPORTER.get()),
                     CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
         }
+    }
+
+    private static void onRegisterCommands(RegisterCommandsEvent event) {
+        BuildDimensionCommand.register(event.getDispatcher());
     }
 
     /**

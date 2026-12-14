@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""test_offline.py —— build_dimension 1.0.3 离线自检（53 项；不开游戏）。
+"""test_offline.py —— build_dimension 1.0.4 离线自检（56 项；不开游戏）。
 
 用法：python -X utf8 tools\\test_offline.py
 前置：想校验 jar 就先跑 build.cmd build --offline（没有 jar 时该项自动跳过并算 PASS）。
@@ -264,10 +264,28 @@ def main():
           and int(height.group(1)) == dim["height"]
           and all("材质" not in str(item) for item in release["include"]))
 
-    # 53 jar
+    # 53-55 命令（作弊/权限门 + 中文反馈）
+    command_src = read(JAVA / "command/BuildDimensionCommand.java")
+    command_keys = ("command.build_dimension.created", "command.build_dimension.listed",
+                    "command.build_dimension.missing", "command.build_dimension.teleported")
+    check("53 /builddim 命令（new/list/goto + goto id 的 Tab 补全）+ 中英文反馈键 + 反馈参数可编码",
+          all(token in command_src for token in (
+              'literal("builddim")', 'literal("new")', 'literal("list")', 'literal("goto")',
+              ".suggests(", "buildDimensions"))
+          and all(key in zh and key in en for key in command_keys)
+          # translatable 的参数只接受 String/数字/布尔/Component；直接传 ResourceLocation
+          # （.location() 后紧跟 , 或 )）会让 system_chat 包编码失败、客户端掉线（1.0.4 实机）。
+          and re.search(r"\.location\(\)\s*[,)]", command_src) is None)
+    check("54 /builddim 根命令 hasPermission(2) 权限门",
+          ".requires(" in command_src and "hasPermission(2)" in command_src)
+    check("55 主类注册 RegisterCommandsEvent",
+          "RegisterCommandsEvent" in read(JAVA / "BuildDimension.java")
+          and "onRegisterCommands" in read(JAVA / "BuildDimension.java"))
+
+    # 56 jar
     jar = ROOT / "build/libs" / f"build_dimension-{version}.jar"
     if not jar.exists():
-        check(f"53 jar 内容（还没 build {jar.name}，自动跳过）", True)
+        check(f"56 jar 内容（还没 build {jar.name}，自动跳过）", True)
     else:
         with zipfile.ZipFile(jar) as zf:
             names = set(zf.namelist())
@@ -277,7 +295,8 @@ def main():
                    "client/ClientItemProperties", "client/ClientGlint", "item/GlintState",
                    "registry/ModDataComponents", "registry/ModWorldgen",
                    "worldgen/BuildChunkGenerator", "worldgen/CheckerboardBiomeSource",
-                   "worldgen/BuildDimensions", "mixin/LevelWeatherMixin", "mixin/ServerLevelWeatherMixin")
+                   "worldgen/BuildDimensions", "mixin/LevelWeatherMixin", "mixin/ServerLevelWeatherMixin",
+                   "command/BuildDimensionCommand")
         classes_ok = all(f"org/ibeet/builddimension/{name}.class" in names for name in classes)
         data_ok = ("data/build_dimension/dimension_type/build.json" in names
                    and "data/build_dimension/worldgen/biome/bright.json" in names
@@ -287,7 +306,7 @@ def main():
                    and "data/build_dimension/recipe/teleporter_unbind.json" in names
                    and "assets/build_dimension/textures/item/build_teleporter.png" in names
                    and "build_dimension.mixins.json" in names)
-        check(f"53 jar 内容完整（{len(classes)} class + 6 data + 材质 + mixin 配置，不含材质源图）",
+        check(f"56 jar 内容完整（{len(classes)} class + 6 data + 材质 + mixin 配置，不含材质源图）",
               classes_ok and data_ok and not any("材质" in name for name in names)
               and version in toml_in_jar and "build_dimension" in toml_in_jar
               and release["jar"] == f"build/libs/build_dimension-{version}.jar")
